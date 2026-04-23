@@ -1,11 +1,8 @@
-import express, { Request, Response } from "express";
+import createApp from "./app";
 
-const app = express();
+const port = process.env.PORT;
+const app = createApp();
 
-app.get("/", async (req: Request, res: Response) => {
-  res.send("Nada").status(200);
-});
-
-app.listen(3333, () => {
-  console.log("SERVIDOR ABERTO NA PORTA 3333!");
+app.listen(port, () => {
+  console.log(`Server rodando em http://localhost:${port}`);
 });
