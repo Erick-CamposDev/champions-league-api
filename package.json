@@ -1,15 +1,19 @@
 {
   "name": "champions-league-api",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "server.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start:dev": "tsx --env-file=.env src/server.ts",
+    "watch": "tsx --env-file=.env --watch src/server.ts",
+    "build": "tsup src",
+    "start:build": "build && node dist/server.js"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "author": "Erick Campos",
+  "license": "MIT",
+  "description": "Project about a champions league api made with express",
   "devDependencies": {
+    "@types/node": "^25.6.0",
     "tsup": "^8.5.1",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"
