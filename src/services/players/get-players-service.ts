@@ -1,5 +1,5 @@
 import { playerData } from "../../repositories/player-repository";
-import { HttpResponse } from "../../utils/http-helper";
+import { HttpResponse } from "../../models/responseModel";
 import { StatusCode } from "../../utils/status-codes";
 
 export default async function getPlayersService(): Promise<HttpResponse> {
