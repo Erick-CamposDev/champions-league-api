@@ -1,12 +1,12 @@
-import express, { Request, Response, json, response } from "express";
-import { getAllPlayers } from "./controllers/players-controllers";
+import express, { json } from "express";
+import router from "./routes/playerRoutes";
 
 export default function createApp() {
   const app = express();
 
   app.use(json());
 
-  app.get("/", getAllPlayers);
+  app.use("/api", router);
 
   return app;
 }
