@@ -1,9 +1,8 @@
 import { Request, Response } from "express";
+import getPlayersService from "../services/players/get-players-service";
 
 export async function getAllPlayers(req: Request, res: Response) {
-  res.status(200).json({
-    id: 1,
-    name: "Everson",
-    club: "Atlético-MG",
-  });
+  const data = await getPlayersService();
+
+  res.status(200).json(data);
 }
