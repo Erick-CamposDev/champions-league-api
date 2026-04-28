@@ -3,7 +3,7 @@ import { playerData } from "../../repositories/player-repository";
 import { StatusCode } from "../../utils/status-codes";
 import { HttpResponse } from "../../models/responseModel";
 
-export async function getPlayerByIdService(
+export default async function getPlayerByIdService(
   id: string | string[],
 ): Promise<HttpResponse> {
   const data = playerData;
@@ -11,7 +11,7 @@ export async function getPlayerByIdService(
     (player: PlayerModel) => player.id.toString() === id,
   );
 
-  const status = !player ? StatusCode.NOT_FOUND : StatusCode.OK;
+  const status = !player ? StatusCode.NO_CONTENT : StatusCode.OK;
 
   return {
     status: status,
