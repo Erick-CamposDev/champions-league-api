@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  deletePlayer,
   getAllPlayers,
   getPlayerById,
   postPlayer,
@@ -11,5 +12,7 @@ router.get("/players", getAllPlayers);
 router.get("/players/:id", getPlayerById);
 
 router.post("/players", postPlayer);
+
+router.delete("/players/:id", deletePlayer);
 
 export default router;
