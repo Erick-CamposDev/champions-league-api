@@ -1,8 +1,12 @@
 import { Router } from "express";
-import { getAllPlayers } from "../controllers/players-controllers";
+import {
+  getAllPlayers,
+  getPlayerById,
+} from "../controllers/players-controllers";
 
 const router = Router();
 
-router.get("/", getAllPlayers);
+router.get("/players", getAllPlayers);
+router.get("/players/:id", getPlayerById);
 
 export default router;

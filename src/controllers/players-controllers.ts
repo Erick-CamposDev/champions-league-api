@@ -1,8 +1,16 @@
 import { Request, Response } from "express";
 import getPlayersService from "../services/players/get-players-service";
+import { getPlayerByIdService } from "../services/players/get-player-id-service";
 
 export async function getAllPlayers(req: Request, res: Response) {
   const data = await getPlayersService();
+
+  res.status(data.status).json(data.body);
+}
+
+export async function getPlayerById(req: Request, res: Response) {
+  const id = req.params.id;
+  const data = await getPlayerByIdService(id);
 
   res.status(data.status).json(data.body);
 }
