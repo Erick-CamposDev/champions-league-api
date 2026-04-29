@@ -1,5 +1,6 @@
 import express, { json } from "express";
 import router from "./routes/playerRoutes";
+import clubRouter from "./routes/clubRoutes";
 
 export default function createApp() {
   const app = express();
@@ -7,6 +8,7 @@ export default function createApp() {
   app.use(json());
 
   app.use("/api", router);
+  app.use("/api", clubRouter);
 
   return app;
 }
